@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import CustomUser
+from .models import CustomUser, JobSeekerProfile
 
 class JobSeekerRegistrationForm(UserCreationForm):
     first_name = forms.CharField(max_length=255, required=True)
@@ -32,3 +32,13 @@ class EmployerRegistrationForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+class CustomUserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = CustomUser
+        fields = ("first_name", "last_name", "email")
+
+class JobSeekerProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = JobSeekerProfile
+        fields = ("resume", "skills", "experience", "bio", "location")

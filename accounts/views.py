@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import JobSeekerRegistrationForm, EmployerRegistrationForm
+from .forms import JobSeekerRegistrationForm, EmployerRegistrationForm, JobSeekerProfileUpdateForm, CustomUserUpdateForm
 from django.contrib.auth import login
 from django.db import transaction
 from companies.models import Company
@@ -53,5 +53,36 @@ def view_profile(request):
     elif user.role == CustomUser.UserRoles.EMPLOYER:
         profile = request.user.employer_profile
     return render(request, "accounts/profile.html", {"profile":profile})
+
+@login_required
+def update_profile(request):
+    user = request.user
+    if request.user.role == CustomUser.UserRoles.JOB_SEEKER:
+        user_form = CustomUserUpdateForm(request.POST, instance=user)
+        profile_form = JobSeekerProfileUpdateForm(request.POST, request.FILES ,instance=user.job_seeker_profile)
+
+        if request.method == "POST":
+            if user_form.is_valid() and profile_form.is_valid():
+                with transaction.atomic():
+                    user_form.save()
+                    profile_form.save()
+                return redirect("accounts:profile")
+        else:
+            user_form = CustomUserUpdateForm(instance=user)
+            profile_form = JobSeekerProfileUpdateForm(instance=user.job_seeker_profile)
+
+    elif request.user.role == CustomUser.UserRoles.EMPLOYER:
+        user_form = CustomUserUpdateForm(request.POST, instance=user)
+        profile_form = None
+        if request.method == "POST":
+            if user_form.is_valid():
+                user_form.save()
+                return redirect("accounts:profile")
+        else:
+            user_form = CustomUserUpdateForm(instance=user)
+    return render(request, "accounts/profile-update.html", {"user_form":user_form, "profile_form":profile_form})
+
+
+
     
 

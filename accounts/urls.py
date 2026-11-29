@@ -10,4 +10,5 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(), name="logout"),
 
     path('profile/', views.view_profile, name="profile"),
+    path('profile/update/', views.update_profile, name="update_profile"),
 ]

@@ -15,6 +15,7 @@
     <h1>{{ profile.company.name}}</h1>
     {% endif %}
 
+<a href="{% url 'accounts:update_profile' %}">edit profile</a>
 <a href="{% url 'home' %}">home</a>
 </body>
 </html>
