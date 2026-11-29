@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Welcome to the home page!</p>
+    {% if user.is_authenticated %}
+    <span>Logged in as {{ user.first_name }} ({{ user.role }})</span>
+    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'accounts:login' %}">Login</a>
+    <a href="{% url 'accounts:register_job_seeker' %}">Register as Job Seeker</a>
+    <a href="{% url 'accounts:register_employer' %}">Register as Employer</a>
+{% endif %}
+</body>
+</html>
