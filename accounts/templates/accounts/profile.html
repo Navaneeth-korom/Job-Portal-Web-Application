@@ -13,6 +13,8 @@
     
     {% if profile.user.role == "employer" %}
     <h1>{{ profile.company.name}}</h1>
+    <a href="{% url 'companies:update_company' %}">edit company</a>
+    <a href="{% url 'companies:my_company' %}">company details</a>
     {% endif %}
 
 <a href="{% url 'accounts:update_profile' %}">edit profile</a>

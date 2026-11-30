@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ company.name }} - Company Details</title>
+</head>
+<body>
+    <h1>{{ company.name }}</h1>
+
+    {% if company.logo %}
+        <img src="{{ company.logo.url }}" alt="{{ company.name }} logo" width="120">
+    {% else %}
+        <p>No logo uploaded.</p>
+    {% endif %}
+
+    <p><strong>Industry:</strong> {{ company.industry|default:"Not provided" }}</p>
+    <p><strong>Location:</strong> {{ company.location|default:"Not provided" }}</p>
+    <p>
+        <strong>Website:</strong>
+        {% if company.website %}
+            <a href="{{ company.website }}" target="_blank">{{ company.website }}</a>
+        {% else %}
+            Not provided
+        {% endif %}
+    </p>
+    <p><strong>Description:</strong> {{ company.description|default:"No description yet." }}</p>
+
+    <hr>
+
+    <a href="{% url 'companies:update_company' %}">Update Company Details</a> |
+    <a href="{% url 'accounts:profile' %}">Back to Profile</a> |
+    <a href="{% url 'home' %}">Home</a>
+</body>
+</html>
