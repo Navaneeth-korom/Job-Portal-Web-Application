@@ -5,7 +5,7 @@ from .forms import JobCreationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.views.generic import ListView, UpdateView, DetailView, DeleteView
-from .mixins import EmployerCompanyMixin
+from .mixins import EmployerCompanyMixin, JobseekerJobsMixin
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 from django.db import IntegrityError
@@ -107,5 +107,6 @@ def apply_job(request, slug):
     return render(request, "jobs/apply-job.html")
 
 
-    
-
+class JobSeekerJobListView(JobseekerJobsMixin, ListView):
+    template_name = "jobs/job-seeker-jobs-list.html"
+    context_object_name = "applications"
