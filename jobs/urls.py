@@ -9,4 +9,8 @@ urlpatterns = [
     path("my-jobs/<slug:slug>/", views.EmployerJobDetailView.as_view(), name="my_job_detail"),
     path("my-jobs/edit/<slug:slug>/", views.JobUpdateView.as_view(), name="update_my_jobs"),
     path("my-jobs/delete/<slug:slug>/", views.JobDeleteView.as_view(), name="delete_job"),
+
+    path("", views.JobListView.as_view(), name="jobs_list"),
+    path("details/<slug:slug>/", views.JobDetailView.as_view(), name="job_detail"),
+    path("details/<slug:slug>/apply/", views.apply_job, name="apply_job"),
 ]

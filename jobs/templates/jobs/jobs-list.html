@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Jobs</title>
+</head>
+<body>
+    <h1>Open Jobs</h1>
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <article>
+                <h2><a href="{% url 'jobs:job_detail' job.slug %}">{{ job.title }}</a></h2>
+                <p><strong>Company:</strong> {{ job.company.name }}</p>
+                <p><strong>Location:</strong> {{ job.location|default:"Remote / Not specified" }} | <strong>Type:</strong> {{ job.get_job_type_display }}</p>
+                {% if job.salary_min or job.salary_max %}
+                    <p><strong>Salary:</strong> {{ job.salary_min|default:"—" }} - {{ job.salary_max|default:"—" }}</p>
+                {% endif %}
+                <small>Posted {{ job.created_at|timesince }} ago</small>
+            </article>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No active jobs available right now.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

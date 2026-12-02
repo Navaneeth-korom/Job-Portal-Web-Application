@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} - {{ job.company.name }}</title>
+</head>
+<body>
+    <h1>{{ job.title }}</h1>
+    <p><strong>Company:</strong> {{ job.company.name }}</p>
+    <p><strong>Location:</strong> {{ job.location|default:"Not specified" }}</p>
+    <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+
+    {% if job.salary_min or job.salary_max %}
+        <p><strong>Salary Range:</strong> {{ job.salary_min|default:"—" }} - {{ job.salary_max|default:"—" }}</p>
+    {% endif %}
+
+    <h3>Description</h3>
+    <p>{{ job.description|linebreaks }}</p>
+
+    <h3>Requirements</h3>
+    <p>{{ job.requirements|linebreaks }}</p>
+
+    <hr>
+
+    <!-- Role-aware Apply Action -->
+    {% if user.is_authenticated %}
+        {% if user.role == 'job_seeker' %}
+            {% if has_applied %}
+                <p><strong>Status:</strong> You have already applied for this position.</p>
+            {% elif user.job_seeker_profile.resume %}
+                <form method="post" action="{% url 'jobs:apply_job' job.slug %}">
+                    {% csrf_token %}
+                    <button type="submit">One-Click Apply</button>
+                </form>
+            {% else %}
+                <p>Upload a resume to your profile to apply.</p>
+                <a href="{% url 'accounts:update_profile' %}">Go to Profile</a>
+            {% endif %}
+        {% endif %}
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}?next={{ request.path }}">Log in as a Job Seeker</a> to apply.</p>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'jobs:jobs_list' %}">Back to All Jobs</a>
+</body>
+</html>
