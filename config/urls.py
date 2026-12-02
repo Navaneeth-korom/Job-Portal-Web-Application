@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls')),
     path('company/', include('companies.urls')),
+    path('jobs/', include('jobs.urls')),
 ]
 
 if settings.DEBUG:
