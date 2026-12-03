@@ -43,6 +43,33 @@ class EmployerJobDetailView(EmployerCompanyMixin, DetailView):
     template_name = "jobs/my-job-details.html"
     context_object_name = "job"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["applications"] = self.object.applications.select_related("applicant", "applicant__job_seeker_profile").order_by("-applied_at")
+        context["status_choices"] = JobApplication.ApplicationStatus.choices
+        return context
+
+@login_required
+@require_POST
+def update_application_status(request, pk):
+    if request.user.role != CustomUser.UserRoles.EMPLOYER:
+        return redirect("jobs:jobs_list")
+
+    application = get_object_or_404(
+        JobApplication,
+        pk=pk,
+        job__company=request.user.employer_profile.company,
+    )
+
+    new_status = request.POST.get("status")
+    if new_status in JobApplication.ApplicationStatus.values:
+        application.status = new_status
+        application.save(update_fields=["status"])
+        messages.success(request, f"Application status updated to {application.get_status_display()}.")
+    else:
+        messages.error(request, "Invalid application status selected.")
+
+    return redirect("jobs:my_job_detail", slug=application.job.slug)
 
 class JobUpdateView(EmployerCompanyMixin, UpdateView):
     model = Job
